@@ -21,23 +21,17 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 This node currently supports the following weclapp resources and operations:
 
+> [!TIP]
+> This only lists the operations that are implemented in this node. For a complete list of available operations, refer to the [weclapp API documentation](https://www.weclapp.com/api/).
+
 ### Article
 
 | Operation                   | API                                                                                                                         | Implemented |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | Query articles              | [GET /article](https://www.weclapp.com/api/#get-/article)                                                                   | ✅           |
-| Create articles             | [POST /article](https://www.weclapp.com/api/#post-/article)                                                                 | 🚫           |
 | Count articles              | [GET /article/count](https://www.weclapp.com/api/#get-/article/count)                                                       | ✅           |
 | Query article by ID         | [GET /article/id/{id}](https://www.weclapp.com/api/#get-/article/id/-id-)                                                   | ✅           |
-| Update article              | [PUT /article/id/{id}](https://www.weclapp.com/api/#put-/article/id/-id-)                                                   | 🚫           |
-| Delete article              | [DELETE /article/id/{id}](https://www.weclapp.com/api/#delete-/article/id/-id-)                                             | 🚫           |
-| Change unit                 | [POST /article/id/{id}/changeUnit](https://www.weclapp.com/api/#post-/article/id/-id-/changeUnit)                           | 🚫           |
-| Create datasheet PDF        | [POST /article/id/{id}/createDatasheetPdf](https://www.weclapp.com/api/#post-/article/id/-id-/createDatasheetPdf)           | 🚫           |
-| Create label PDF            | [POST /article/id/{id}/createLabelPdf](https://www.weclapp.com/api/#post-/article/id/-id-/createLabelPdf)                   | 🚫           |
-| Download article image      | [GET /article/id/{id}/downloadArticleImage](https://www.weclapp.com/api/#get-/article/id/-id-/downloadArticleImage)         | 🚫           |
-| Download main article image | [GET /article/id/{id}/downloadMainArticleImage](https://www.weclapp.com/api/#get-/article/id/-id-/downloadMainArticleImage) | 🚫           |
-| Packaging unit structure    | [GET /article/id/{id}/packagingUnitStructure](https://www.weclapp.com/api/#get-/article/id/-id-/packagingUnitStructure)     | 🚫           |
-| Upload article image        | [POST /article/id/{id}/uploadArticleImage](https://www.weclapp.com/api/#post-/article/id/-id-/uploadArticleImage)           | 🚫           |
+
 
 ### Party
 
@@ -47,13 +41,6 @@ This node currently supports the following weclapp resources and operations:
 | Create party                     | [POST /party](https://www.weclapp.com/api/#post-/party)                                                                                                   | ✅           |
 | Count parties                    | [GET /party/count](https://www.weclapp.com/api/#get-/party/count)                                                                                         | ✅           |
 | Query party by id                | [GET /party/id/{id}](https://www.weclapp.com/api/#get-/party/id/-id-)                                                                                     | ✅           |
-| Update party                     | [PUT /party/id/{id}](https://www.weclapp.com/api/#put-/party/id/-id-)                                                                                     | 🚫           |
-| Delete party                     | [DELETE /party/id/{id}](https://www.weclapp.com/api/#delete-/party/id/-id-)                                                                               | 🚫           |
-| Create public page               | [POST /party/id/{id}/createPublicPage](https://www.weclapp.com/api/#post-/party/id/-id-/createPublicPage)                                                 | 🚫           |
-| Download image                   | [GET /party/id/{id}/downloadImage](https://www.weclapp.com/api/#get-/party/id/-id-/downloadImage)                                                         | 🚫           |
-| Transfer address to open records | [POST /party/id/{id}/startTransferAddressesToOpenRecords](https://www.weclapp.com/api/#post-/party/id/-id-/startTransferAddressesToOpenRecords)           | 🚫           |
-| Transfer email to open records   | [POST /party/id/{id}/startTransferEmailAddressesToOpenRecords](https://www.weclapp.com/api/#post-/party/id/-id-/startTransferEmailAddressesToOpenRecords) | 🚫           |
-| Upload image                     | [POST /party/id/{id}/uploadImage](https://www.weclapp.com/api/#post-/party/id/-id-/uploadImage)                                                           | 🚫           |
 
 ### Recurring Invoice
 
@@ -65,6 +52,24 @@ This node currently supports the following weclapp resources and operations:
 | Query recurring invoices | [GET /recurringInvoice](https://www.weclapp.com/api/#get-/recurringInvoice)             | ✅           |
 | Count recurring invoices | [GET /recurringInvoice/count](https://www.weclapp.com/api/#get-/recurringInvoice/count) | ✅           |
 
+### Sales Invoice
+
+| Operation             | API                                                                                                       | Implemented |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| Query sales invoices  | [GET /salesInvoice](https://www.weclapp.com/api/#get-/salesInvoice)                                       | ✅           |
+| Create sales invoice  | [POST /salesInvoice](https://www.weclapp.com/api/#post-/salesInvoice)                                     | ✅           |
+| Count sales invoices  | [GET /salesInvoice/count](https://www.weclapp.com/api/#get-/salesInvoice/count)                           | ✅           |
+
+
+### Sales Order
+
+| Operation             | API                                                                                                       | Implemented |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| Query sales orders    | [GET /salesOrder](https://www.weclapp.com/api/#get-/salesOrder)                                           | ✅           |
+| Create sales order    | [POST /salesOrder](https://www.weclapp.com/api/#post-/salesOrder)                                         | ✅           |
+| Count sales orders    | [GET /salesOrder/count](https://www.weclapp.com/api/#get-/salesOrder/count)                               | ✅           |
+
+
 ### User
 
 | Operation             | API                                                                                                       | Implemented |
@@ -72,15 +77,6 @@ This node currently supports the following weclapp resources and operations:
 | Query users           | [GET /user](https://www.weclapp.com/api/#get-/user)                                                       | ✅           |
 | Create user           | [POST /user](https://www.weclapp.com/api/#post-/user)                                                     | ✅           |
 | Count users           | [GET /user/count](https://www.weclapp.com/api/#get-/user/count)                                           | ✅           |
-| Current user          | [GET /user/currentUser](https://www.weclapp.com/api/#get-/user/currentUser)                               | 🚫           |
-| Query user by ID      | [GET /user/id/{id}](https://www.weclapp.com/api/#get-/user/id/-id-)                                       | 🚫           |
-| Update user           | [PUT /user/id/{id}](https://www.weclapp.com/api/#put-/user/id/-id-)                                       | 🚫           |
-| Delete mfa device     | [POST /user/id/{id}/deleteMfaDevice](https://www.weclapp.com/api/#post-/user/id/-id-/deleteMfaDevice)     | 🚫           |
-| Invite user           | [POST /user/id/{id}/invite](https://www.weclapp.com/api/#post-/user/id/-id-/invite)                       | 🚫           |
-| Read user mfa devices | [GET /user/id/{id}/readMfaDevices](https://www.weclapp.com/api/#get-/user/id/-id-/readMfaDevices)         | 🚫           |
-| Soft delete user      | [POST /user/id/{id}/softDelete](https://www.weclapp.com/api/#post-/user/id/-id-/softDelete)               | 🚫           |
-| User image            | [GET /user/id/{id}/userImage](https://www.weclapp.com/api/#get-/user/id/-id-/userImage)                   | 🚫           |
-| User image thumbnail  | [GET /user/id/{id}/userImageThumbnail](https://www.weclapp.com/api/#get-/user/id/-id-/userImageThumbnail) | 🚫           |
 
 ### Ticket
 
@@ -92,11 +88,6 @@ This node currently supports the following weclapp resources and operations:
 | Get ticket                | [GET /ticket/id/{id}](https://www.weclapp.com/api/#get-/ticket/id/-id-)                                                   | ✅           |
 | Update ticket             | [PUT /ticket/id/{id}](https://www.weclapp.com/api/#put-/ticket/id/-id-)                                                   | ✅           |
 | Delete ticket             | [DELETE /ticket/id/{id}](https://www.weclapp.com/api/#delete-/ticket/id/-id-)                                             | ✅           |
-| Create performance record | [POST /ticket/id/{id}/createPerformanceRecord](https://www.weclapp.com/api/#post-/ticket/id/-id-/createPerformanceRecord) | 🚫           |
-| Create public page        | [POST /ticket/id/{id}/createPublicPage](https://www.weclapp.com/api/#post-/ticket/id/-id-/createPublicPage)               | 🚫           |
-| Disable public page       | [POST /ticket/id/{id}/disablePublicPage](https://www.weclapp.com/api/#post-/ticket/id/-id-/disablePublicPage)             | 🚫           |
-| Link sales order          | [POST /ticket/id/{id}/linkSalesOrder](https://www.weclapp.com/api/#post-/ticket/id/-id-/linkSalesOrder)                   | 🚫           |
-| Unlink sales order        | [POST /ticket/id/{id}/unlinkSalesOrder](https://www.weclapp.com/api/#post-/ticket/id/-id-/unlinkSalesOrder)               | 🚫           |
 
 ### Webhook
 
