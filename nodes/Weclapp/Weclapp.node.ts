@@ -1,5 +1,13 @@
 import { type INodeType, type INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
-import { article, party, recurringInvoice, ticket, user, webhook } from './descriptions';
+import {
+	article,
+	party,
+	recurringInvoice,
+	salesOrder,
+	ticket,
+	user,
+	webhook,
+} from './descriptions';
 
 export class Weclapp implements INodeType {
 	description: INodeTypeDescription = {
@@ -45,6 +53,10 @@ export class Weclapp implements INodeType {
 						value: 'recurringInvoice',
 					},
 					{
+						name: 'Sales Order',
+						value: 'salesOrder',
+					},
+					{
 						name: 'Ticket',
 						value: 'ticket',
 					},
@@ -63,6 +75,7 @@ export class Weclapp implements INodeType {
 			...article.description,
 			...party.description,
 			...recurringInvoice.description,
+			...salesOrder.description,
 			...ticket.description,
 			...user.description,
 			...webhook.description,
