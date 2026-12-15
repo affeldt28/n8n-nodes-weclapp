@@ -1,5 +1,5 @@
 import type { IDataObject, IHookFunctions, IHttpRequestMethods } from 'n8n-workflow';
-import type { WebhookEvent } from './descriptions/ticket';
+import type { WebhookEvent } from './descriptions';
 
 async function apiRequest(
 	context: IHookFunctions,
@@ -35,7 +35,7 @@ export const WeclappWebhookApi = {
 		return apiRequest(context, 'GET', `/webhook/id/${encodeURIComponent(id)}`);
 	},
 	createWebhook(context: IHookFunctions, event: WebhookEvent, url: string): Promise<IDataObject> {
-		return apiRequest(context, 'POST', '/webhook', { ...event, requestMethod: 'POST', url });
+		return apiRequest(context, 'POST', '/webhook', { ...event, url });
 	},
 	deleteWebhook(context: IHookFunctions, id: string): Promise<IDataObject> {
 		return apiRequest(context, 'DELETE', `/webhook/id/${encodeURIComponent(id)}`);
