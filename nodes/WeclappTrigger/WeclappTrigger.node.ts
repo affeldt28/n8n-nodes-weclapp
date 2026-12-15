@@ -9,7 +9,7 @@ import {
 	NodeConnectionTypes,
 	NodeOperationError,
 } from 'n8n-workflow';
-import { getWebhookEvent, triggerProperties } from './descriptions';
+import { getRequestMethod, getWebhookEvent, triggerProperties } from './descriptions';
 import { isNotFound, WeclappWebhookApi } from './GenericFunctions';
 
 export class WeclappTrigger implements INodeType {
@@ -19,14 +19,20 @@ export class WeclappTrigger implements INodeType {
 		icon: { light: 'file:../../icons/weclapp.svg', dark: 'file:../../icons/weclapp.dark.svg' },
 		group: ['trigger'],
 		version: 1,
-		subtitle: 'Ticket Created',
-		description: 'Start a workflow when a ticket is created in weclapp',
+		subtitle: '={{ $parameter["entityName"] }} · {{ ($parameter["events"] || []).join(", ") }}',
+		description: 'Handle Weclapp events via webhooks',
 		defaults: { name: 'Weclapp Trigger' },
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'weclappApi', required: true }],
 		webhooks: [
-			{ name: 'default', httpMethod: 'POST', responseMode: 'onReceived', path: 'webhook' },
+			{
+				name: 'default',
+				httpMethod:
+					'={{ ($parameter["options"] || {}).requestMethod || $parameter["requestMethod"] || "POST" }}',
+				responseMode: 'onReceived',
+				path: 'webhook',
+			},
 		],
 		properties: triggerProperties,
 	};
@@ -36,8 +42,8 @@ export class WeclappTrigger implements INodeType {
 			async checkExists(this: IHookFunctions): Promise<boolean> {
 				const data = this.getWorkflowStaticData('node');
 				if (!data.webhookId) return false;
+				const event = getWebhookEvent(this);
 				try {
-					const event = getWebhookEvent(this);
 					const webhook = await WeclappWebhookApi.getWebhook(
 						this,
 						String(data.webhookId),
@@ -48,7 +54,7 @@ export class WeclappTrigger implements INodeType {
 						webhook.atCreate === event.atCreate &&
 						webhook.atUpdate === event.atUpdate &&
 						webhook.atDelete === event.atDelete &&
-						webhook.requestMethod === 'POST' &&
+						webhook.requestMethod === event.requestMethod &&
 						!webhook.deactivatedDate
 					);
 				} catch (error) {
@@ -61,6 +67,7 @@ export class WeclappTrigger implements INodeType {
 			},
 			async create(this: IHookFunctions): Promise<boolean> {
 				const data = this.getWorkflowStaticData('node');
+				const event = getWebhookEvent(this);
 				// Replace only the subscription previously created by this node.
 				if (data.webhookId) {
 					try {
@@ -73,7 +80,7 @@ export class WeclappTrigger implements INodeType {
 				}
 				const webhook = await WeclappWebhookApi.createWebhook(
 					this,
-					getWebhookEvent(this),
+					event,
 					this.getNodeWebhookUrl('default') as string,
 				);
 				if (!webhook.id)
@@ -101,7 +108,8 @@ export class WeclappTrigger implements INodeType {
 	};
 
 	async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {
-		const body = this.getBodyData();
+		const body =
+			getRequestMethod(this) === 'GET' ? { ...this.getQueryData() } : this.getBodyData();
 		return { workflowData: [this.helpers.returnJsonArray(body)] };
 	}
 }
