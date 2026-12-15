@@ -1,6 +1,7 @@
 export * as article from './article/Article.resource';
 export * as party from './party/Party.resource';
 export * as purchaseInvoice from './purchaseInvoice/PurchaseInvoice.resource';
+export * as purchaseOrder from './purchaseOrder/PurchaseOrder.resource';
 export * as recurringInvoice from './recurringInvoice/RecurringInvoice.resource';
 export * as salesInvoice from './salesInvoice/SalesInvoice.resource';
 export * as salesOrder from './salesOrder/SalesOrder.resource';

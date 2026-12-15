@@ -49,6 +49,14 @@ This node currently supports the following weclapp resources and operations:
 | Create purchase invoice  | [POST /purchaseInvoice](https://www.weclapp.com/api/#post-/purchaseInvoice)                                     | ✅           |
 | Count purchase invoices  | [GET /purchaseInvoice/count](https://www.weclapp.com/api/#get-/purchaseInvoice/count)                           | ✅           |
 
+### Purchase Order
+
+| Operation             | API                                                                                                       | Implemented |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| Query purchase orders  | [GET /purchaseOrder](https://www.weclapp.com/api/#get-/purchaseOrder)                                       | ✅           |
+| Create purchase order  | [POST /purchaseOrder](https://www.weclapp.com/api/#post-/purchaseOrder)                                     | ✅           |
+| Count purchase orders  | [GET /purchaseOrder/count](https://www.weclapp.com/api/#get-/purchaseOrder/count)                           | ✅           |
+
 ### Recurring Invoice
 
 > [!CAUTION]

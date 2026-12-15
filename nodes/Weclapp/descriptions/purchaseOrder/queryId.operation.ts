@@ -1,0 +1,48 @@
+import {
+	type INodeProperties,
+	type INodePropertyOptions,
+	updateDisplayOptions,
+} from 'n8n-workflow';
+
+export const queryIdOption: INodePropertyOptions = {
+	name: 'Get',
+	description: 'Retrieve a purchase order by its ID',
+	value: 'queryId',
+	routing: {
+		request: {
+			method: 'GET',
+			url: '=/purchaseOrder/id/{{ $parameter.purchaseOrderId }}',
+		},
+	},
+	action: 'Get purchase order',
+};
+
+const properties: INodeProperties[] = [
+	{
+		displayName: 'Purchase Order ID',
+		name: 'purchaseOrderId',
+		type: 'resourceLocator',
+		default: {
+			mode: 'id',
+			value: '',
+		},
+		modes: [
+			{
+				displayName: 'By ID',
+				name: 'id',
+				type: 'string',
+				placeholder: 'e.g. 12345',
+			},
+		],
+		required: true,
+	},
+];
+
+const displayOptions = {
+	show: {
+		resource: ['purchaseOrder'],
+		operation: ['queryId'],
+	},
+};
+
+export const queryIdDescription = updateDisplayOptions(displayOptions, properties);
