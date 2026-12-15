@@ -32,7 +32,6 @@ This node currently supports the following weclapp resources and operations:
 | Count articles              | [GET /article/count](https://www.weclapp.com/api/#get-/article/count)                                                       | ✅           |
 | Query article by ID         | [GET /article/id/{id}](https://www.weclapp.com/api/#get-/article/id/-id-)                                                   | ✅           |
 
-
 ### Party
 
 | Operation                        | API                                                                                                                                                       | Implemented |
@@ -41,6 +40,14 @@ This node currently supports the following weclapp resources and operations:
 | Create party                     | [POST /party](https://www.weclapp.com/api/#post-/party)                                                                                                   | ✅           |
 | Count parties                    | [GET /party/count](https://www.weclapp.com/api/#get-/party/count)                                                                                         | ✅           |
 | Query party by id                | [GET /party/id/{id}](https://www.weclapp.com/api/#get-/party/id/-id-)                                                                                     | ✅           |
+
+### Purchase Invoice
+
+| Operation             | API                                                                                                       | Implemented |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| Query purchase invoices  | [GET /purchaseInvoice](https://www.weclapp.com/api/#get-/purchaseInvoice)                                       | ✅           |
+| Create purchase invoice  | [POST /purchaseInvoice](https://www.weclapp.com/api/#post-/purchaseInvoice)                                     | ✅           |
+| Count purchase invoices  | [GET /purchaseInvoice/count](https://www.weclapp.com/api/#get-/purchaseInvoice/count)                           | ✅           |
 
 ### Recurring Invoice
 
@@ -60,7 +67,6 @@ This node currently supports the following weclapp resources and operations:
 | Create sales invoice  | [POST /salesInvoice](https://www.weclapp.com/api/#post-/salesInvoice)                                     | ✅           |
 | Count sales invoices  | [GET /salesInvoice/count](https://www.weclapp.com/api/#get-/salesInvoice/count)                           | ✅           |
 
-
 ### Sales Order
 
 | Operation             | API                                                                                                       | Implemented |
@@ -68,7 +74,6 @@ This node currently supports the following weclapp resources and operations:
 | Query sales orders    | [GET /salesOrder](https://www.weclapp.com/api/#get-/salesOrder)                                           | ✅           |
 | Create sales order    | [POST /salesOrder](https://www.weclapp.com/api/#post-/salesOrder)                                         | ✅           |
 | Count sales orders    | [GET /salesOrder/count](https://www.weclapp.com/api/#get-/salesOrder/count)                               | ✅           |
-
 
 ### User
 

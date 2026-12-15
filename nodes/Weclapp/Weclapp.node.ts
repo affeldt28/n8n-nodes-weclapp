@@ -2,6 +2,7 @@ import { type INodeType, type INodeTypeDescription, NodeConnectionTypes } from '
 import {
 	article,
 	party,
+	purchaseInvoice,
 	recurringInvoice,
 	salesInvoice,
 	salesOrder,
@@ -50,6 +51,10 @@ export class Weclapp implements INodeType {
 						value: 'party',
 					},
 					{
+						name: 'Purchase Invoice',
+						value: 'purchaseInvoice',
+					},
+					{
 						name: 'Recurring Invoice',
 						value: 'recurringInvoice',
 					},
@@ -79,6 +84,7 @@ export class Weclapp implements INodeType {
 
 			...article.description,
 			...party.description,
+			...purchaseInvoice.description,
 			...recurringInvoice.description,
 			...salesInvoice.description,
 			...salesOrder.description,
