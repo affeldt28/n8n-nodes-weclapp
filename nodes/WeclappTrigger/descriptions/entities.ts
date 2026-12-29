@@ -51,6 +51,7 @@ export const entities: INodePropertyOptions[] = [
 	{ name: 'Region', value: 'region' },
 	{ name: 'Reminder', value: 'reminder' },
 	{ name: 'Remote Print Job', value: 'remotePrintJob' },
+	{ name: 'Sales Invoice', value: 'salesInvoice' },
 	{ name: 'Sales Order', value: 'salesOrder' },
 	{ name: 'Sales Stage', value: 'salesStage' },
 	{ name: 'Sector', value: 'sector' },
